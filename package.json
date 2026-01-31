@@ -1,0 +1,22 @@
+{
+  "name": "digitalsig",
+  "version": "1.0.0",
+  "description": "A digital signature function that signs and verify signatures using both  Elgamal & RSA algorithms",
+  "keywords": [
+    "Cryptography",
+    "Public",
+    "keys",
+    "Public",
+    "key",
+    "cryptography",
+    "Asymmetric",
+    "cryptography"
+  ],
+  "license": "ISC",
+  "author": "Theophilus Adeleke",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

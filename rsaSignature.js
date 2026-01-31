@@ -25,3 +25,7 @@ console.log(`RSA Signature: ${sig}`)
 
 const isValid = verifyRSA(msg, sig, pubKey)
 console.log(`RSA Valid: ${isValid}`)
+
+//N = modulus - product of two large secret prime numbers, p & q
+// d = private exponent - secret key calculated using modular inverse
+//      d x e === 1 (mod(p-1)(q-1))

@@ -29,6 +29,19 @@ function signElGamal(m, privateKey) {
 	return { r, s }
 }
 
+function verifyElGamal(m, signature, publicKey) {
+	const { r, s } = signature
+	const { p, g, y } = publicKey
+
+	if (r <= 0n || r >= p) return false
+
+	//g^m ≡ y^r * r^s (mod p)
+	const lhs = modPow(g, m, p)
+	const rhs = mod(modPow(y, r, p) * modPow(r, s, p), p)
+
+	return lhs === rhs
+}
+
 const p = 467n
 const g = 2n
 const x = 127n // Secret key
@@ -38,3 +51,6 @@ const message = 100n
 
 const signature = signElGamal(message, keys.privateKey)
 console.log("ElGamal Signature:", signature)
+
+const isCorrect = verifyElGamal(message, signature, keys.publicKey)
+console.log("ElGamal Valid:", isCorrect)
